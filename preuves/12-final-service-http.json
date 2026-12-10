@@ -1,0 +1,5 @@
+{
+  "status": 200,
+  "server": "nginx/1.30.9",
+  "nginxWelcome": true
+}

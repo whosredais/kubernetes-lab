@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-10T14:03:45.121097+00:00",
+  "context": "codex-k8s-lab",
+  "namespace": "lab-kubernetes",
+  "kubernetesVersion": "v1.37.0",
+  "nodes": 1,
+  "standalonePodCreatedAndDeleted": true,
+  "scaling": [
+    3,
+    5,
+    1
+  ],
+  "selfHealing": {
+    "before": {
+      "name": "deployment-nginx-9676b9b5-kjxxd",
+      "uid": "98468b74-33d1-4e09-a06f-b2538976f14f"
+    },
+    "after": {
+      "name": "deployment-nginx-9676b9b5-2srvr",
+      "uid": "129efdfe-c05c-465c-8fbf-a48277f99760"
+    },
+    "recoverySeconds": 6.09,
+    "readyReplicas": 1
+  },
+  "service": {
+    "type": "ClusterIP",
+    "httpStatus": 200,
+    "nginxWelcome": true
+  },
+  "rollingUpdate": {
+    "successfulRequests": 160,
+    "failedRequests": 0,
+    "rollbackVerified": true
+  },
+  "finalReplicas": 1,
+  "initialAndFinalImage": "nginx:stable-alpine@sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849",
+  "updateImage": "nginx:mainline-alpine@sha256:15306c4d74667b1bc983f3683fd35331b2eceb1325c860df6905b568b3a0ebbb",
+  "limitations": [
+    "Un seul noeud ; aucune panne de noeud ni haute disponibilité multi-noeuds démontrée.",
+    "Avec un seul réplica, supprimer un Pod peut interrompre le service le temps de sa recréation.",
+    "Des requêtes réussies pendant une mise à jour ne constituent pas une garantie absolue de disponibilité."
+  ]
+}

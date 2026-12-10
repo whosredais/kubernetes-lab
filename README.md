@@ -114,3 +114,18 @@ Le script effectue ensuite `rollout undo`, vérifie le retour à l'image initial
 L'arrêt du profil libère ses ressources d'exécution et conserve l'état du lab pour le prochain démarrage. `Start` ou `Open` le relance. Pour retirer seulement les objets de l'exercice, utiliser `CleanNamespace` quand le cluster est démarré. Aucun nettoyage Docker global n'est nécessaire.
 
 Références : [Deployments Kubernetes](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), [Services Kubernetes](https://kubernetes.io/docs/concepts/services-networking/service/), [démarrage de Minikube](https://minikube.sigs.k8s.io/docs/start/).
+
+## Résultats vérifiés le 10 décembre 2026
+
+| Manipulation | Résultat mesuré |
+| --- | --- |
+| Cluster local | Un nœud Ready, Kubernetes v1.37.0, runtime containerd |
+| Pod autonome | Créé, Ready, Nginx HTTP 200, logs consultés, puis supprimé |
+| Deployment | Trois Pods prêts, puis cinq, puis un |
+| Auto-réparation | Nouveau nom et nouvel UID après suppression du Pod ; 6,09 secondes mesurées |
+| Service ClusterIP | HTTP 200 et page Welcome to nginx |
+| Rolling update | 160 requêtes internes réussies, zéro erreur observée pendant la transition |
+| Retour arrière | Image stable initiale rétablie et HTTP 200 vérifié |
+| État conservé | Un réplica et un Service ; profil arrêté après les vérifications pour libérer la RAM |
+
+La suppression du seul Pod disponible n'est pas un test de zéro interruption. Le contrôle de continuité a été exécuté séparément avec trois réplicas pendant la mise à jour. Les fichiers YAML et les commandes sont publiés dans ce dépôt ; le ZIP fourni contient aussi les preuves JSON et les logs détaillés.

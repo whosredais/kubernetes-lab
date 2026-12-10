@@ -1,0 +1,6 @@
+# Les accès au cluster restent dans work/, jamais dans ce dépôt.
+kubeconfig*
+.minikube/
+.local/
+__pycache__/
+*.zip

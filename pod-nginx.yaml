@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mon-premier-pod
+  namespace: lab-kubernetes
+  labels:
+    app: nginx
+spec:
+  containers:
+    - name: conteneur-nginx
+      image: nginx:stable-alpine@sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849
+      ports:
+        - name: http
+          containerPort: 80
+      resources:
+        requests:
+          cpu: 25m
+          memory: 16Mi
+        limits:
+          cpu: 250m
+          memory: 64Mi

@@ -1,0 +1,16 @@
+{
+  "fromImage": "nginx:stable-alpine@sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849",
+  "toImage": "nginx:mainline-alpine@sha256:15306c4d74667b1bc983f3683fd35331b2eceb1325c860df6905b568b3a0ebbb",
+  "oldUids": [
+    "129efdfe-c05c-465c-8fbf-a48277f99760",
+    "6676681d-541b-4551-a422-aea34b51fa76",
+    "372a9600-6732-46a8-a7ce-2f1c2fc7e872"
+  ],
+  "newUids": [
+    "3ecd3f9c-b9dd-4407-bd86-3d366d9f7399",
+    "25f892cc-340a-41a7-a49b-f409ba5e4ebb",
+    "6138b2ae-242d-4f41-9536-c1134d34e64a"
+  ],
+  "successfulRequests": 160,
+  "failedRequests": 0
+}

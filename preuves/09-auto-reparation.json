@@ -1,0 +1,12 @@
+{
+  "before": {
+    "name": "deployment-nginx-9676b9b5-kjxxd",
+    "uid": "98468b74-33d1-4e09-a06f-b2538976f14f"
+  },
+  "after": {
+    "name": "deployment-nginx-9676b9b5-2srvr",
+    "uid": "129efdfe-c05c-465c-8fbf-a48277f99760"
+  },
+  "recoverySeconds": 6.09,
+  "readyReplicas": 1
+}

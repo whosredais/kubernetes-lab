@@ -1,0 +1,79 @@
+LAB KUBERNETES — FICHE DE RÉVISION
+
+1. Docker et Kubernetes ont-ils le même rôle ?
+Non. Docker fournit des outils pour construire et exécuter des conteneurs. Kubernetes orchestre des workloads : placement, réplication, réseau, mises à jour. Le runtime du nœud utilisé ici est containerd ; Docker Desktop héberge le nœud Minikube.
+
+2. Qu'est-ce qu'un Pod ?
+La plus petite unité déployable. Il contient un ou plusieurs conteneurs partageant le réseau du Pod et pouvant partager des volumes configurés. Un Pod a son propre UID et une adresse IP susceptible de changer lors de son remplacement.
+
+3. Que fait un Deployment ?
+Il décrit un état souhaité et gère des ReplicaSets. Le ReplicaSet maintient le nombre de Pods demandé. Le Deployment pilote les changements de version et le retour arrière.
+
+4. Quelles sont les versions d'API des manifestes ?
+v1 pour Pod, Namespace et Service ; apps/v1 pour Deployment.
+
+5. Pourquoi les labels et selectors sont-ils importants ?
+Ils relient les objets. Le selector du Deployment doit correspondre aux labels du template. Le selector du Service choisit les Pods qui recevront le trafic. Un template incohérent avec le selector du Deployment est normalement rejeté par l'API.
+
+6. Comment vérifier le cluster ?
+kubectl cluster-info
+kubectl get nodes
+kubectl describe node NOM_DU_NOEUD
+Ready signifie que le nœud est opérationnel. Capacity indique les ressources totales ; Allocatable, les ressources utilisables par les workloads.
+
+7. Comment créer et inspecter un Pod ?
+kubectl apply -f pod-nginx.yaml
+kubectl get pods -o wide
+kubectl describe pod mon-premier-pod
+kubectl logs mon-premier-pod
+Dans ce lab, ajouter --context codex-k8s-lab et -n lab-kubernetes aux commandes concernées pour éviter un autre cluster ou namespace.
+
+8. Running et Ready sont-ils identiques ?
+Non. Running indique une phase du Pod. Ready indique qu'il est disponible pour recevoir du trafic selon les contrôles de disponibilité. Une readiness probe aide le Service à sélectionner les destinations prêtes.
+
+9. Que signifient les états d'erreur ?
+Pending : Pod accepté, pas encore prêt à exécuter tous ses conteneurs.
+ContainerCreating : préparation du conteneur.
+ImagePullBackOff : échec de récupération de l'image avec délai de nouvelle tentative.
+CrashLoopBackOff : le conteneur échoue à répétition ; Kubernetes espace les redémarrages.
+Utiliser describe, les événements et logs, éventuellement logs --previous.
+
+10. Comment changer le nombre de copies ?
+kubectl scale deployment deployment-nginx --replicas=5
+Puis --replicas=1 pour réduire. Le changement n'est pas instantané. Réappliquer un manifeste contenant replicas: 3 rétablit cette valeur.
+
+11. Que prouve le test d'auto-réparation ?
+La suppression d'un Pod contrôlé est suivie de la création d'un autre Pod ayant un nouveau nom et un autre UID. Le ReplicaSet rétablit le nombre souhaité. Ce n'est pas le même objet Pod qui ressuscite.
+
+12. Redémarrage de conteneur et remplacement de Pod ?
+Le kubelet peut redémarrer un conteneur dans le même Pod. Un contrôleur peut créer un autre Pod après sa suppression. Ce sont deux mécanismes distincts.
+
+13. À quoi sert un Service ?
+À fournir un point d'accès stable vers des Pods dont les IP changent. Le Service sélectionne les Pods par labels, et les EndpointSlices recensent les destinations. Le Service ne crée ni ne répare les Pods.
+
+14. Quels types de Services ?
+ClusterIP : interne au cluster.
+NodePort : port sur les nœuds ; accès dépendant aussi du réseau local et du driver.
+LoadBalancer : demande un équilibreur externe fourni par l'environnement.
+ExternalName : alias DNS vers un nom externe.
+
+15. containerPort publie-t-il l'application sur Windows ?
+Non. Il documente un port du conteneur. Il faut un mécanisme d'accès comme un Service avec exposition adaptée, un Ingress configuré ou un port-forward pour le développement.
+
+16. Comment ouvrir le Service localement ?
+kubectl port-forward service/service-nginx 8088:80 --address=127.0.0.1
+Puis http://localhost:8088/. Le terminal doit rester ouvert. Ce transfert s'attache à un Pod ; ce n'est pas un test fiable de continuité du Service pendant le remplacement de ce Pod.
+
+17. Qu'est-ce qu'un rolling update ?
+Un remplacement progressif des Pods après modification du template. maxUnavailable: 0 évite de réduire volontairement le nombre disponible ; maxSurge: 1 autorise une copie supplémentaire pendant la transition. La readiness et les ressources disponibles restent importantes.
+
+18. Comment suivre et annuler une mise à jour ?
+kubectl rollout status deployment/deployment-nginx
+kubectl rollout history deployment/deployment-nginx
+kubectl rollout undo deployment/deployment-nginx
+
+19. Trois réplicas sur un nœud garantissent-ils la haute disponibilité ?
+Non face à la panne du nœud entier. La tolérance à ce type de panne nécessite plusieurs nœuds, des ressources disponibles et une répartition adaptée. Avec un seul réplica, supprimer le Pod peut couper le service pendant sa recréation.
+
+20. cordon, drain, stop et nettoyage ?
+cordon bloque les nouveaux placements sur un nœud ; drain évacue des workloads de manière contrôlée. minikube stop arrête le profil sans le supprimer. Dans ce lab, le nettoyage cible uniquement le namespace lab-kubernetes. Éviter tout nettoyage Docker global pour un simple exercice.
